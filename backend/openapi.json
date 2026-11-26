@@ -1074,10 +1074,672 @@
           }
         }
       }
+    },
+    "/api/v1/atlas/years": {
+      "get": {
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "List available years (2010–present), national totals, and epidemic milestones",
+        "operationId": "get_atlas_years_api_v1_atlas_years_get",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "si",
+                    "ta",
+                    "en"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lang"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasYearsResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/atlas/cases": {
+      "get": {
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "Get district dengue counts, rates per 100,000, deaths, and ranks for a year",
+        "operationId": "get_atlas_cases_api_v1_atlas_cases_get",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2100,
+              "minimum": 2010,
+              "default": 2026,
+              "title": "Year"
+            }
+          },
+          {
+            "name": "metric",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "cases",
+                "rate_per_100k",
+                "deaths"
+              ],
+              "type": "string",
+              "default": "cases",
+              "title": "Metric"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "si",
+                    "ta",
+                    "en"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lang"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasCasesResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/atlas/districts/{code}": {
+      "get": {
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "Get full 8-block District Detail page data (2010–present)",
+        "operationId": "get_atlas_district_detail_api_v1_atlas_districts__code__get",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          },
+          {
+            "name": "from_year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2100,
+              "minimum": 2010,
+              "default": 2010,
+              "title": "From Year"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "si",
+                    "ta",
+                    "en"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lang"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DistrictDetailAtlasDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/atlas/compare": {
+      "get": {
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "Compare 2 to 3 districts side-by-side (trends, rates per 100k, seasonality)",
+        "operationId": "compare_atlas_districts_api_v1_atlas_compare_get",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "2 or 3 comma-separated district codes",
+              "title": "Codes"
+            },
+            "description": "2 or 3 comma-separated district codes"
+          },
+          {
+            "name": "from_year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2100,
+              "minimum": 2010,
+              "default": 2010,
+              "title": "From Year"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "si",
+                    "ta",
+                    "en"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lang"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasCompareResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/atlas/export.csv": {
+      "get": {
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "Download formula-sanitized CSV of historical district dengue cases",
+        "operationId": "export_atlas_csv_api_v1_atlas_export_csv_get",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 2010
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Year"
+            }
+          },
+          {
+            "name": "codes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Codes"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "si",
+                    "ta",
+                    "en"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lang"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/ingest/cases": {
+      "post": {
+        "tags": [
+          "Admin & Ingestion"
+        ],
+        "summary": "Auditable CSV ingestion for monthly dengue cases (ndcu_analyst / sys_admin)",
+        "operationId": "ingest_cases_csv_api_v1_admin_ingest_cases_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CsvIngestionRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvIngestionResultDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AtlasCasesResponseDTO": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "cases",
+              "rate_per_100k",
+              "deaths"
+            ],
+            "title": "Metric"
+          },
+          "national_cases": {
+            "type": "integer",
+            "title": "National Cases"
+          },
+          "national_deaths": {
+            "type": "integer",
+            "title": "National Deaths"
+          },
+          "districts": {
+            "items": {
+              "$ref": "#/components/schemas/DistrictYearMetricDTO"
+            },
+            "type": "array",
+            "title": "Districts"
+          },
+          "source_note": {
+            "type": "string",
+            "title": "Source Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "year",
+          "metric",
+          "national_cases",
+          "national_deaths",
+          "districts",
+          "source_note"
+        ],
+        "title": "AtlasCasesResponseDTO"
+      },
+      "AtlasCompareResponseDTO": {
+        "properties": {
+          "from_year": {
+            "type": "integer",
+            "title": "From Year"
+          },
+          "latest_year": {
+            "type": "integer",
+            "title": "Latest Year"
+          },
+          "districts": {
+            "items": {
+              "$ref": "#/components/schemas/DistrictComparisonSeriesDTO"
+            },
+            "type": "array",
+            "title": "Districts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "from_year",
+          "latest_year",
+          "districts"
+        ],
+        "title": "AtlasCompareResponseDTO"
+      },
+      "AtlasYearSummaryDTO": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "national_cases": {
+            "type": "integer",
+            "title": "National Cases"
+          },
+          "national_deaths": {
+            "type": "integer",
+            "title": "National Deaths"
+          },
+          "districts_with_data": {
+            "type": "integer",
+            "title": "Districts With Data"
+          },
+          "is_partial_year": {
+            "type": "boolean",
+            "title": "Is Partial Year",
+            "default": false
+          },
+          "milestone": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EpidemicMilestoneDTO"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "year",
+          "national_cases",
+          "national_deaths",
+          "districts_with_data"
+        ],
+        "title": "AtlasYearSummaryDTO"
+      },
+      "AtlasYearsResponseDTO": {
+        "properties": {
+          "min_year": {
+            "type": "integer",
+            "title": "Min Year"
+          },
+          "max_year": {
+            "type": "integer",
+            "title": "Max Year"
+          },
+          "years": {
+            "items": {
+              "$ref": "#/components/schemas/AtlasYearSummaryDTO"
+            },
+            "type": "array",
+            "title": "Years"
+          },
+          "source_note": {
+            "type": "string",
+            "title": "Source Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "min_year",
+          "max_year",
+          "years",
+          "source_note"
+        ],
+        "title": "AtlasYearsResponseDTO"
+      },
       "AuditLogEntryDTO": {
         "properties": {
           "id": {
@@ -1184,6 +1846,124 @@
         ],
         "title": "AuthTokenResponseDTO"
       },
+      "BreedingCategoryCountDTO": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "verified_reports": {
+            "type": "integer",
+            "title": "Verified Reports"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "category",
+          "label",
+          "verified_reports"
+        ],
+        "title": "BreedingCategoryCountDTO"
+      },
+      "BreedingSiteProfileBlockDTO": {
+        "properties": {
+          "total_verified_reports": {
+            "type": "integer",
+            "title": "Total Verified Reports"
+          },
+          "status_note": {
+            "type": "string",
+            "title": "Status Note"
+          },
+          "top_categories": {
+            "items": {
+              "$ref": "#/components/schemas/BreedingCategoryCountDTO"
+            },
+            "type": "array",
+            "title": "Top Categories"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_verified_reports",
+          "status_note",
+          "top_categories"
+        ],
+        "title": "BreedingSiteProfileBlockDTO"
+      },
+      "ClimateOverlayPointDTO": {
+        "properties": {
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "month_label": {
+            "type": "string",
+            "title": "Month Label"
+          },
+          "avg_cases": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Cases"
+          },
+          "rainfall_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rainfall Mm"
+          },
+          "temp_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp C"
+          },
+          "humidity_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Pct"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "month",
+          "month_label",
+          "avg_cases",
+          "rainfall_mm",
+          "temp_c",
+          "humidity_pct"
+        ],
+        "title": "ClimateOverlayPointDTO"
+      },
       "CoordinateDTO": {
         "properties": {
           "lat": {
@@ -1207,6 +1987,99 @@
         ],
         "title": "CoordinateDTO"
       },
+      "CsvIngestionRequestDTO": {
+        "properties": {
+          "source_name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 3,
+            "title": "Source Name"
+          },
+          "csv_content": {
+            "type": "string",
+            "maxLength": 5000000,
+            "minLength": 10,
+            "title": "Csv Content"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "title": "Dry Run",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_name",
+          "csv_content"
+        ],
+        "title": "CsvIngestionRequestDTO"
+      },
+      "CsvIngestionResultDTO": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "file_sha256": {
+            "type": "string",
+            "title": "File Sha256"
+          },
+          "raw_file_key": {
+            "type": "string",
+            "title": "Raw File Key"
+          },
+          "is_dry_run": {
+            "type": "boolean",
+            "title": "Is Dry Run"
+          },
+          "rows_processed": {
+            "type": "integer",
+            "title": "Rows Processed"
+          },
+          "rows_inserted": {
+            "type": "integer",
+            "title": "Rows Inserted"
+          },
+          "rows_updated": {
+            "type": "integer",
+            "title": "Rows Updated"
+          },
+          "rows_skipped": {
+            "type": "integer",
+            "title": "Rows Skipped"
+          },
+          "null_value_rows": {
+            "type": "integer",
+            "title": "Null Value Rows"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "source_name",
+          "file_sha256",
+          "raw_file_key",
+          "is_dry_run",
+          "rows_processed",
+          "rows_inserted",
+          "rows_updated",
+          "rows_skipped",
+          "null_value_rows",
+          "created_at"
+        ],
+        "title": "CsvIngestionResultDTO"
+      },
       "DependencyCheck": {
         "properties": {
           "healthy": {
@@ -1225,6 +2098,193 @@
           "detail"
         ],
         "title": "DependencyCheck"
+      },
+      "DistrictComparisonSeriesDTO": {
+        "properties": {
+          "district_code": {
+            "type": "string",
+            "title": "District Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "population": {
+            "type": "integer",
+            "title": "Population"
+          },
+          "latest_cases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Cases"
+          },
+          "latest_rate_per_100k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Rate Per 100K"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/DistrictTrendPointDTO"
+            },
+            "type": "array",
+            "title": "Trend"
+          },
+          "seasonality": {
+            "items": {
+              "$ref": "#/components/schemas/SeasonalityPointDTO"
+            },
+            "type": "array",
+            "title": "Seasonality"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "district_code",
+          "name",
+          "population",
+          "latest_cases",
+          "latest_rate_per_100k",
+          "trend",
+          "seasonality"
+        ],
+        "title": "DistrictComparisonSeriesDTO"
+      },
+      "DistrictContactDTO": {
+        "properties": {
+          "contact_type": {
+            "type": "string",
+            "enum": [
+              "rdhs_office",
+              "phi_hotline",
+              "hospital",
+              "moh_clinic"
+            ],
+            "title": "Contact Type"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "contact_type",
+          "name",
+          "phone",
+          "address"
+        ],
+        "title": "DistrictContactDTO"
+      },
+      "DistrictDetailAtlasDTO": {
+        "properties": {
+          "snapshot": {
+            "$ref": "#/components/schemas/DistrictSnapshotBlockDTO"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/DistrictTrendPointDTO"
+            },
+            "type": "array",
+            "title": "Trend"
+          },
+          "seasonality": {
+            "items": {
+              "$ref": "#/components/schemas/SeasonalityPointDTO"
+            },
+            "type": "array",
+            "title": "Seasonality"
+          },
+          "moh_hotspots": {
+            "items": {
+              "$ref": "#/components/schemas/MohHotspotDTO"
+            },
+            "type": "array",
+            "title": "Moh Hotspots"
+          },
+          "climate_overlay": {
+            "items": {
+              "$ref": "#/components/schemas/ClimateOverlayPointDTO"
+            },
+            "type": "array",
+            "title": "Climate Overlay"
+          },
+          "breeding_site_profile": {
+            "$ref": "#/components/schemas/BreedingSiteProfileBlockDTO"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/DistrictContactDTO"
+            },
+            "type": "array",
+            "title": "Contacts"
+          },
+          "local_advice": {
+            "$ref": "#/components/schemas/LocalAdviceBlockDTO"
+          },
+          "source_note": {
+            "type": "string",
+            "title": "Source Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "trend",
+          "seasonality",
+          "moh_hotspots",
+          "climate_overlay",
+          "breeding_site_profile",
+          "contacts",
+          "local_advice",
+          "source_note"
+        ],
+        "title": "DistrictDetailAtlasDTO"
       },
       "DistrictDetailDTO": {
         "properties": {
@@ -1308,6 +2368,109 @@
         ],
         "title": "DistrictDetailDTO"
       },
+      "DistrictSnapshotBlockDTO": {
+        "properties": {
+          "district_code": {
+            "type": "string",
+            "title": "District Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "province_name": {
+            "type": "string",
+            "title": "Province Name"
+          },
+          "population": {
+            "type": "integer",
+            "title": "Population"
+          },
+          "area_km2": {
+            "type": "number",
+            "title": "Area Km2"
+          },
+          "urban_share_pct": {
+            "type": "number",
+            "title": "Urban Share Pct"
+          },
+          "latest_year": {
+            "type": "integer",
+            "title": "Latest Year"
+          },
+          "cases_ytd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cases Ytd"
+          },
+          "deaths_ytd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deaths Ytd"
+          },
+          "rate_per_100k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per 100K"
+          },
+          "national_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "National Rank"
+          },
+          "cmc_rollup_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cmc Rollup Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "district_code",
+          "name",
+          "province_name",
+          "population",
+          "area_km2",
+          "urban_share_pct",
+          "latest_year",
+          "cases_ytd",
+          "deaths_ytd",
+          "rate_per_100k",
+          "national_rank"
+        ],
+        "title": "DistrictSnapshotBlockDTO"
+      },
       "DistrictSummaryDTO": {
         "properties": {
           "code": {
@@ -1370,6 +2533,198 @@
           "centroid"
         ],
         "title": "DistrictSummaryDTO"
+      },
+      "DistrictTrendPointDTO": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "cases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cases"
+          },
+          "deaths": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deaths"
+          },
+          "rate_per_100k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per 100K"
+          },
+          "has_data": {
+            "type": "boolean",
+            "title": "Has Data"
+          },
+          "missing_months": {
+            "type": "integer",
+            "title": "Missing Months"
+          },
+          "milestone_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Milestone Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "year",
+          "cases",
+          "deaths",
+          "rate_per_100k",
+          "has_data",
+          "missing_months"
+        ],
+        "title": "DistrictTrendPointDTO"
+      },
+      "DistrictYearMetricDTO": {
+        "properties": {
+          "district_code": {
+            "type": "string",
+            "title": "District Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "province_name": {
+            "type": "string",
+            "title": "Province Name"
+          },
+          "population": {
+            "type": "integer",
+            "title": "Population"
+          },
+          "cases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cases"
+          },
+          "deaths": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deaths"
+          },
+          "rate_per_100k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per 100K"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "has_data": {
+            "type": "boolean",
+            "title": "Has Data"
+          },
+          "missing_months": {
+            "type": "integer",
+            "title": "Missing Months"
+          },
+          "cmc_included": {
+            "type": "boolean",
+            "title": "Cmc Included",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "district_code",
+          "name",
+          "province_name",
+          "population",
+          "cases",
+          "deaths",
+          "rate_per_100k",
+          "rank",
+          "has_data",
+          "missing_months"
+        ],
+        "title": "DistrictYearMetricDTO"
+      },
+      "EpidemicMilestoneDTO": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "outbreak",
+              "low",
+              "surge"
+            ],
+            "title": "Kind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "year",
+          "label",
+          "kind"
+        ],
+        "title": "EpidemicMilestoneDTO"
       },
       "FeatureFlagsDTO": {
         "properties": {
@@ -1551,6 +2906,36 @@
         ],
         "title": "LivenessResponse"
       },
+      "LocalAdviceBlockDTO": {
+        "properties": {
+          "season_label": {
+            "type": "string",
+            "title": "Season Label"
+          },
+          "actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "active_campaigns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Active Campaigns"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "season_label",
+          "actions",
+          "active_campaigns"
+        ],
+        "title": "LocalAdviceBlockDTO"
+      },
       "MohAreaSummaryDTO": {
         "properties": {
           "code": {
@@ -1603,6 +2988,59 @@
           "centroid"
         ],
         "title": "MohAreaSummaryDTO"
+      },
+      "MohHotspotDTO": {
+        "properties": {
+          "moh_code": {
+            "type": "string",
+            "title": "Moh Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_cmc": {
+            "type": "boolean",
+            "title": "Is Cmc"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "cases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cases"
+          },
+          "rate_per_100k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per 100K"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "moh_code",
+          "name",
+          "is_cmc",
+          "year",
+          "cases",
+          "rate_per_100k"
+        ],
+        "title": "MohHotspotDTO"
       },
       "OtpRequestDTO": {
         "properties": {
@@ -1943,6 +3381,37 @@
         "additionalProperties": false,
         "type": "object",
         "title": "RefreshRequestDTO"
+      },
+      "SeasonalityPointDTO": {
+        "properties": {
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "month_label": {
+            "type": "string",
+            "title": "Month Label"
+          },
+          "avg_cases": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Cases"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "month",
+          "month_label",
+          "avg_cases"
+        ],
+        "title": "SeasonalityPointDTO"
       },
       "SpatialResolutionDTO": {
         "properties": {

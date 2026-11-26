@@ -6,7 +6,17 @@
 const baseUrl = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/+$/, "");
 
 const locales = ["en", "si", "ta"];
-const routes = ["", "/atlas", "/learn", "/report", "/alerts", "/phi", "/account", "/offline"];
+const routes = [
+  "",
+  "/atlas",
+  "/atlas/LK-11",
+  "/learn",
+  "/report",
+  "/alerts",
+  "/phi",
+  "/account",
+  "/offline",
+];
 
 const urls = [
   ...locales.flatMap((locale) => routes.map((route) => `/${locale}${route}`)),

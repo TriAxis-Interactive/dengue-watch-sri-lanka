@@ -312,10 +312,167 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/atlas/years": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List available years (2010–present), national totals, and epidemic milestones */
+        get: operations["get_atlas_years_api_v1_atlas_years_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/atlas/cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get district dengue counts, rates per 100,000, deaths, and ranks for a year */
+        get: operations["get_atlas_cases_api_v1_atlas_cases_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/atlas/districts/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get full 8-block District Detail page data (2010–present) */
+        get: operations["get_atlas_district_detail_api_v1_atlas_districts__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/atlas/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compare 2 to 3 districts side-by-side (trends, rates per 100k, seasonality) */
+        get: operations["compare_atlas_districts_api_v1_atlas_compare_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/atlas/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download formula-sanitized CSV of historical district dengue cases */
+        get: operations["export_atlas_csv_api_v1_atlas_export_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/ingest/cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Auditable CSV ingestion for monthly dengue cases (ndcu_analyst / sys_admin) */
+        post: operations["ingest_cases_csv_api_v1_admin_ingest_cases_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AtlasCasesResponseDTO */
+        AtlasCasesResponseDTO: {
+            /** Year */
+            year: number;
+            /**
+             * Metric
+             * @enum {string}
+             */
+            metric: "cases" | "rate_per_100k" | "deaths";
+            /** National Cases */
+            national_cases: number;
+            /** National Deaths */
+            national_deaths: number;
+            /** Districts */
+            districts: components["schemas"]["DistrictYearMetricDTO"][];
+            /** Source Note */
+            source_note: string;
+        };
+        /** AtlasCompareResponseDTO */
+        AtlasCompareResponseDTO: {
+            /** From Year */
+            from_year: number;
+            /** Latest Year */
+            latest_year: number;
+            /** Districts */
+            districts: components["schemas"]["DistrictComparisonSeriesDTO"][];
+        };
+        /** AtlasYearSummaryDTO */
+        AtlasYearSummaryDTO: {
+            /** Year */
+            year: number;
+            /** National Cases */
+            national_cases: number;
+            /** National Deaths */
+            national_deaths: number;
+            /** Districts With Data */
+            districts_with_data: number;
+            /**
+             * Is Partial Year
+             * @default false
+             */
+            is_partial_year: boolean;
+            milestone?: components["schemas"]["EpidemicMilestoneDTO"] | null;
+        };
+        /** AtlasYearsResponseDTO */
+        AtlasYearsResponseDTO: {
+            /** Min Year */
+            min_year: number;
+            /** Max Year */
+            max_year: number;
+            /** Years */
+            years: components["schemas"]["AtlasYearSummaryDTO"][];
+            /** Source Note */
+            source_note: string;
+        };
         /** AuditLogEntryDTO */
         AuditLogEntryDTO: {
             /** Id */
@@ -356,6 +513,39 @@ export interface components {
             expires_in: number;
             user: components["schemas"]["UserProfileDTO"];
         };
+        /** BreedingCategoryCountDTO */
+        BreedingCategoryCountDTO: {
+            /** Category */
+            category: string;
+            /** Label */
+            label: string;
+            /** Verified Reports */
+            verified_reports: number;
+        };
+        /** BreedingSiteProfileBlockDTO */
+        BreedingSiteProfileBlockDTO: {
+            /** Total Verified Reports */
+            total_verified_reports: number;
+            /** Status Note */
+            status_note: string;
+            /** Top Categories */
+            top_categories: components["schemas"]["BreedingCategoryCountDTO"][];
+        };
+        /** ClimateOverlayPointDTO */
+        ClimateOverlayPointDTO: {
+            /** Month */
+            month: number;
+            /** Month Label */
+            month_label: string;
+            /** Avg Cases */
+            avg_cases: number | null;
+            /** Rainfall Mm */
+            rainfall_mm: number | null;
+            /** Temp C */
+            temp_c: number | null;
+            /** Humidity Pct */
+            humidity_pct: number | null;
+        };
         /** CoordinateDTO */
         CoordinateDTO: {
             /** Lat */
@@ -363,12 +553,105 @@ export interface components {
             /** Lng */
             lng: number;
         };
+        /** CsvIngestionRequestDTO */
+        CsvIngestionRequestDTO: {
+            /** Source Name */
+            source_name: string;
+            /** Csv Content */
+            csv_content: string;
+            /**
+             * Dry Run
+             * @default false
+             */
+            dry_run: boolean;
+        };
+        /** CsvIngestionResultDTO */
+        CsvIngestionResultDTO: {
+            /** Run Id */
+            run_id: string;
+            /** Source Name */
+            source_name: string;
+            /** File Sha256 */
+            file_sha256: string;
+            /** Raw File Key */
+            raw_file_key: string;
+            /** Is Dry Run */
+            is_dry_run: boolean;
+            /** Rows Processed */
+            rows_processed: number;
+            /** Rows Inserted */
+            rows_inserted: number;
+            /** Rows Updated */
+            rows_updated: number;
+            /** Rows Skipped */
+            rows_skipped: number;
+            /** Null Value Rows */
+            null_value_rows: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** DependencyCheck */
         DependencyCheck: {
             /** Healthy */
             healthy: boolean;
             /** Detail */
             detail: string;
+        };
+        /** DistrictComparisonSeriesDTO */
+        DistrictComparisonSeriesDTO: {
+            /** District Code */
+            district_code: string;
+            /** Name */
+            name: string;
+            /** Population */
+            population: number;
+            /** Latest Cases */
+            latest_cases: number | null;
+            /** Latest Rate Per 100K */
+            latest_rate_per_100k: number | null;
+            /** Trend */
+            trend: components["schemas"]["DistrictTrendPointDTO"][];
+            /** Seasonality */
+            seasonality: components["schemas"]["SeasonalityPointDTO"][];
+        };
+        /** DistrictContactDTO */
+        DistrictContactDTO: {
+            /**
+             * Contact Type
+             * @enum {string}
+             */
+            contact_type: "rdhs_office" | "phi_hotline" | "hospital" | "moh_clinic";
+            /** Name */
+            name: string;
+            /** Phone */
+            phone: string;
+            /** Address */
+            address: string;
+            /** Lat */
+            lat?: number | null;
+            /** Lng */
+            lng?: number | null;
+        };
+        /** DistrictDetailAtlasDTO */
+        DistrictDetailAtlasDTO: {
+            snapshot: components["schemas"]["DistrictSnapshotBlockDTO"];
+            /** Trend */
+            trend: components["schemas"]["DistrictTrendPointDTO"][];
+            /** Seasonality */
+            seasonality: components["schemas"]["SeasonalityPointDTO"][];
+            /** Moh Hotspots */
+            moh_hotspots: components["schemas"]["MohHotspotDTO"][];
+            /** Climate Overlay */
+            climate_overlay: components["schemas"]["ClimateOverlayPointDTO"][];
+            breeding_site_profile: components["schemas"]["BreedingSiteProfileBlockDTO"];
+            /** Contacts */
+            contacts: components["schemas"]["DistrictContactDTO"][];
+            local_advice: components["schemas"]["LocalAdviceBlockDTO"];
+            /** Source Note */
+            source_note: string;
         };
         /** DistrictDetailDTO */
         DistrictDetailDTO: {
@@ -398,6 +681,33 @@ export interface components {
             /** Cmc Rollup Note */
             cmc_rollup_note?: string | null;
         };
+        /** DistrictSnapshotBlockDTO */
+        DistrictSnapshotBlockDTO: {
+            /** District Code */
+            district_code: string;
+            /** Name */
+            name: string;
+            /** Province Name */
+            province_name: string;
+            /** Population */
+            population: number;
+            /** Area Km2 */
+            area_km2: number;
+            /** Urban Share Pct */
+            urban_share_pct: number;
+            /** Latest Year */
+            latest_year: number;
+            /** Cases Ytd */
+            cases_ytd: number | null;
+            /** Deaths Ytd */
+            deaths_ytd: number | null;
+            /** Rate Per 100K */
+            rate_per_100k: number | null;
+            /** National Rank */
+            national_rank: number | null;
+            /** Cmc Rollup Note */
+            cmc_rollup_note?: string | null;
+        };
         /** DistrictSummaryDTO */
         DistrictSummaryDTO: {
             /** Code */
@@ -421,6 +731,63 @@ export interface components {
             /** Urban Share Pct */
             urban_share_pct: number;
             centroid: components["schemas"]["CoordinateDTO"];
+        };
+        /** DistrictTrendPointDTO */
+        DistrictTrendPointDTO: {
+            /** Year */
+            year: number;
+            /** Cases */
+            cases: number | null;
+            /** Deaths */
+            deaths: number | null;
+            /** Rate Per 100K */
+            rate_per_100k: number | null;
+            /** Has Data */
+            has_data: boolean;
+            /** Missing Months */
+            missing_months: number;
+            /** Milestone Label */
+            milestone_label?: string | null;
+        };
+        /** DistrictYearMetricDTO */
+        DistrictYearMetricDTO: {
+            /** District Code */
+            district_code: string;
+            /** Name */
+            name: string;
+            /** Province Name */
+            province_name: string;
+            /** Population */
+            population: number;
+            /** Cases */
+            cases: number | null;
+            /** Deaths */
+            deaths: number | null;
+            /** Rate Per 100K */
+            rate_per_100k: number | null;
+            /** Rank */
+            rank: number | null;
+            /** Has Data */
+            has_data: boolean;
+            /** Missing Months */
+            missing_months: number;
+            /**
+             * Cmc Included
+             * @default false
+             */
+            cmc_included: boolean;
+        };
+        /** EpidemicMilestoneDTO */
+        EpidemicMilestoneDTO: {
+            /** Year */
+            year: number;
+            /** Label */
+            label: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "outbreak" | "low" | "surge";
         };
         /** FeatureFlagsDTO */
         FeatureFlagsDTO: {
@@ -503,6 +870,15 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** LocalAdviceBlockDTO */
+        LocalAdviceBlockDTO: {
+            /** Season Label */
+            season_label: string;
+            /** Actions */
+            actions: string[];
+            /** Active Campaigns */
+            active_campaigns: string[];
+        };
         /** MohAreaSummaryDTO */
         MohAreaSummaryDTO: {
             /** Code */
@@ -522,6 +898,21 @@ export interface components {
             /** Population */
             population: number;
             centroid: components["schemas"]["CoordinateDTO"];
+        };
+        /** MohHotspotDTO */
+        MohHotspotDTO: {
+            /** Moh Code */
+            moh_code: string;
+            /** Name */
+            name: string;
+            /** Is Cmc */
+            is_cmc: boolean;
+            /** Year */
+            year: number;
+            /** Cases */
+            cases: number | null;
+            /** Rate Per 100K */
+            rate_per_100k: number | null;
         };
         /** OtpRequestDTO */
         OtpRequestDTO: {
@@ -654,6 +1045,15 @@ export interface components {
         RefreshRequestDTO: {
             /** Refresh Token */
             refresh_token?: string | null;
+        };
+        /** SeasonalityPointDTO */
+        SeasonalityPointDTO: {
+            /** Month */
+            month: number;
+            /** Month Label */
+            month_label: string;
+            /** Avg Cases */
+            avg_cases: number | null;
         };
         /** SpatialResolutionDTO */
         SpatialResolutionDTO: {
@@ -1333,6 +1733,216 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditLogEntryDTO"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_atlas_years_api_v1_atlas_years_get: {
+        parameters: {
+            query?: {
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AtlasYearsResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_atlas_cases_api_v1_atlas_cases_get: {
+        parameters: {
+            query?: {
+                year?: number;
+                metric?: "cases" | "rate_per_100k" | "deaths";
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AtlasCasesResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_atlas_district_detail_api_v1_atlas_districts__code__get: {
+        parameters: {
+            query?: {
+                from_year?: number;
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DistrictDetailAtlasDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    compare_atlas_districts_api_v1_atlas_compare_get: {
+        parameters: {
+            query: {
+                /** @description 2 or 3 comma-separated district codes */
+                codes: string;
+                from_year?: number;
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AtlasCompareResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_atlas_csv_api_v1_atlas_export_csv_get: {
+        parameters: {
+            query?: {
+                year?: number | null;
+                codes?: string | null;
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ingest_cases_csv_api_v1_admin_ingest_cases_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CsvIngestionRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvIngestionResultDTO"];
                 };
             };
             /** @description Validation Error */
