@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     cors_origins_raw: str = Field(default="http://localhost:3000", alias="CORS_ORIGINS")
 
     # Security & Cryptography
-    jwt_secret_key: str = "dev-only-change-me-32-bytes-minimum-secret-key-01"
+    jwt_secret_key: str = "dev-only-change-me-32-bytes-minimum-secret-key-01"  # noqa: S105
     jwt_algorithm: str = "HS256"
     jwt_access_token_expire_minutes: int = 15
     jwt_refresh_token_expire_days: int = 14
@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     s3_endpoint_url: str | None = "http://localhost:9000"
     s3_region: str = "ap-south-1"
     s3_access_key_id: str = "minioadmin"
-    s3_secret_access_key: str = "minioadmin_dev_password"
+    s3_secret_access_key: str = "minioadmin_dev_password"  # noqa: S105
     s3_bucket_media: str = "dengue-watch-media-private"
     s3_bucket_audit: str = "dengue-watch-audit-private"
     s3_presigned_expire_seconds: int = 600

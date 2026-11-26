@@ -23,6 +23,6 @@ celery_app.conf.update(
 )
 
 
-@celery_app.task(name="dengue_watch.health.ping")
+@celery_app.task(name="dengue_watch.health.ping")  # type: ignore[untyped-decorator]
 def health_ping() -> str:
     return "pong"
