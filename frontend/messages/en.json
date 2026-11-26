@@ -10,7 +10,8 @@
     "learn": "Education",
     "report": "Report Site",
     "alerts": "Alerts",
-    "phi": "PHI Console"
+    "phi": "PHI Console",
+    "account": "Account"
   },
   "home": {
     "heroTitle": "Protect your home, school, and neighbourhood from dengue",
@@ -38,5 +39,33 @@
     "reportSubtitle": "Verified Citizen Reporting — Live camera capture, automated privacy redaction, and GN-level PHI routing coming in Phase 5.",
     "alertsSubtitle": "Multi-Channel Alerts — Outbreak watches, weather-linked advisories, and weekly clean-up reminders coming in Phase 7.",
     "phiSubtitle": "PHI & MOH Operations Console — GN-scoped priority inbox, map routes, SLA escalation, and notice templates coming in Phase 6."
+  },
+  "account": {
+    "title": "Account & PDPA Privacy Center",
+    "subtitle": "Sign in with your Sri Lankan mobile number via one-time SMS code. No National Identity Card (NIC) is required.",
+    "phoneLabel": "Sri Lankan Mobile Number",
+    "phonePlaceholder": "077 123 4567 or +94771234567",
+    "requestOtp": "Send 6-Digit Verification Code",
+    "otpLabel": "6-Digit Verification Code",
+    "verifyOtp": "Verify & Sign In",
+    "changePhone": "Use another number",
+    "devHint": "Development Sandbox OTP",
+    "signedInAs": "Signed in",
+    "roleLabel": "Role",
+    "trustScoreLabel": "Reporter Trust Score",
+    "signOut": "Sign Out",
+    "profileTitle": "Profile & Local Area",
+    "displayNameLabel": "Display Name (optional)",
+    "homeGnLabel": "Home Grama Niladhari (GN) Division",
+    "saveProfile": "Save Preferences",
+    "savedMsg": "Preferences saved.",
+    "pdpaTitle": "Your Privacy & Consent (Sri Lanka PDPA Act No. 9 of 2022)",
+    "pdpaSummary": "We collect only your verified phone number (encrypted at rest), language preference, and optional home GN division. Photos submitted in reports are automatically blurred for faces and vehicle plates before storage and are never published on public maps.",
+    "consentAccepted": "Consent recorded (Version {version})",
+    "acceptConsent": "Accept PDPA Privacy & Location Consent",
+    "exportData": "Download My Personal Data (JSON)",
+    "deleteAccount": "Permanently Delete My Account & PII",
+    "deleteConfirm": "Erase your phone number, name, and active sessions permanently under PDPA Act No. 9 of 2022?",
+    "deletedMsg": "Your personal data has been erased and your session closed."
   }
 }

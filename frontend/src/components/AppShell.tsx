@@ -73,9 +73,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               {t("nav.phi")}
             </Link>
+            <Link
+              href="/account"
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                pathname.startsWith("/account")
+                  ? "border-brand-600 bg-brand-600 text-white"
+                  : "border-slate-300 bg-white text-slate-700 hover:border-brand-500 hover:text-brand-700"
+              }`}
+            >
+              {t("nav.account")}
+            </Link>
           </nav>
 
-          <LanguageSwitcher />
+          <div className="flex items-center gap-2">
+            <Link
+              href="/account"
+              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 md:hidden"
+            >
+              {t("nav.account")}
+            </Link>
+            <LanguageSwitcher />
+          </div>
         </div>
       </header>
 

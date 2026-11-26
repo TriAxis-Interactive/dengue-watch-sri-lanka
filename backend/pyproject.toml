@@ -20,6 +20,8 @@ dependencies = [
     "celery>=5.4.0",
     "boto3>=1.35.90",
     "httpx>=0.28.1",
+    "cryptography>=44.0.0",
+    "pyjwt>=2.10.0",
 ]
 
 [project.optional-dependencies]

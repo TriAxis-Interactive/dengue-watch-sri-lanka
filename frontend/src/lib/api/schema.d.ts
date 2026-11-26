@@ -157,10 +157,205 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/otp/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request a 6-digit SMS OTP for Sri Lankan mobile authentication */
+        post: operations["request_otp_api_v1_auth_otp_request_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/otp/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify OTP, issue short-lived JWT access token, and set HttpOnly refresh cookie */
+        post: operations["verify_otp_api_v1_auth_otp_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate refresh token and issue a new JWT access token (with reuse detection) */
+        post: operations["refresh_session_api_v1_auth_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke refresh token family and clear authentication cookie */
+        post: operations["logout_api_v1_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the authenticated user's profile and RBAC scope */
+        get: operations["get_me_api_v1_users_me_get"];
+        put?: never;
+        post?: never;
+        /** Erase personal PII and close account under Sri Lanka PDPA Act No. 9 of 2022 */
+        delete: operations["delete_my_account_api_v1_users_me_delete"];
+        options?: never;
+        head?: never;
+        /** Update profile preferences, home GN division, or PDPA consent version */
+        patch: operations["update_me_api_v1_users_me_patch"];
+        trace?: never;
+    };
+    "/api/v1/users/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download all personal data held for the authenticated user (PDPA Act No. 9 of 2022) */
+        get: operations["export_my_data_api_v1_users_me_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/phi/scope": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect and validate GN/MOH operational scope for PHI and MOH officials */
+        get: operations["check_phi_scope_api_v1_phi_scope_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{user_id}/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Assign user role, MOH scope, and PHI GN division assignments (sys_admin only) */
+        patch: operations["update_user_role_api_v1_admin_users__user_id__role_patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read immutable audit log entries (sys_admin and ndcu_analyst only) */
+        get: operations["list_audit_logs_api_v1_admin_audit_logs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AuditLogEntryDTO */
+        AuditLogEntryDTO: {
+            /** Id */
+            id: string;
+            /** Actor Id */
+            actor_id: string | null;
+            /** Actor Role */
+            actor_role: string;
+            /** Action */
+            action: string;
+            /** Resource Type */
+            resource_type: string;
+            /** Resource Id */
+            resource_id: string | null;
+            /** Request Id */
+            request_id: string | null;
+            /** Metadata */
+            metadata: {
+                [key: string]: unknown;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** AuthTokenResponseDTO */
+        AuthTokenResponseDTO: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Token Type
+             * @default bearer
+             * @constant
+             */
+            token_type: "bearer";
+            /** Expires In */
+            expires_in: number;
+            user: components["schemas"]["UserProfileDTO"];
+        };
         /** CoordinateDTO */
         CoordinateDTO: {
             /** Lat */
@@ -328,6 +523,107 @@ export interface components {
             population: number;
             centroid: components["schemas"]["CoordinateDTO"];
         };
+        /** OtpRequestDTO */
+        OtpRequestDTO: {
+            /** Phone */
+            phone: string;
+            /**
+             * Preferred Lang
+             * @default en
+             * @enum {string}
+             */
+            preferred_lang: "si" | "ta" | "en";
+        };
+        /** OtpRequestResponseDTO */
+        OtpRequestResponseDTO: {
+            /**
+             * Status
+             * @default sent
+             * @constant
+             */
+            status: "sent";
+            /** Expires In Seconds */
+            expires_in_seconds: number;
+            /** Masked Phone */
+            masked_phone: string;
+            /** Dev Sandbox Otp */
+            dev_sandbox_otp?: string | null;
+        };
+        /** OtpVerifyDTO */
+        OtpVerifyDTO: {
+            /** Phone */
+            phone: string;
+            /** Otp Code */
+            otp_code: string;
+            /**
+             * Preferred Lang
+             * @default en
+             * @enum {string}
+             */
+            preferred_lang: "si" | "ta" | "en";
+        };
+        /** PdpaDeletionResponseDTO */
+        PdpaDeletionResponseDTO: {
+            /**
+             * Status
+             * @default deleted
+             * @constant
+             */
+            status: "deleted";
+            /** User Id */
+            user_id: string;
+            /**
+             * Deleted At
+             * Format: date-time
+             */
+            deleted_at: string;
+            /** Note */
+            note: string;
+        };
+        /** PdpaExportDTO */
+        PdpaExportDTO: {
+            /**
+             * Exported At
+             * Format: date-time
+             */
+            exported_at: string;
+            /**
+             * Act Reference
+             * @default Sri Lanka Personal Data Protection Act, No. 9 of 2022
+             */
+            act_reference: string;
+            /** Phone E164 */
+            phone_e164: string | null;
+            profile: components["schemas"]["UserProfileDTO"];
+            /** Phi Assignments */
+            phi_assignments: components["schemas"]["PhiAssignmentDTO"][];
+            /** Audit Events */
+            audit_events: components["schemas"]["AuditLogEntryDTO"][];
+        };
+        /** PhiAssignmentDTO */
+        PhiAssignmentDTO: {
+            /** Gn Code */
+            gn_code: string;
+            /** Moh Code */
+            moh_code: string;
+            /**
+             * Is Primary
+             * @default true
+             */
+            is_primary: boolean;
+        };
+        /** PhiScopeCheckDTO */
+        PhiScopeCheckDTO: {
+            /** Actor Id */
+            actor_id: string;
+            role: components["schemas"]["UserRole"];
+            /** Assigned Moh Code */
+            assigned_moh_code: string | null;
+            /** Assigned Gn Codes */
+            assigned_gn_codes: string[];
+            /** Verified Gn Code */
+            verified_gn_code?: string | null;
+        };
         /** PlatformInfoResponse */
         PlatformInfoResponse: {
             /** Name */
@@ -354,6 +650,11 @@ export interface components {
                 [key: string]: components["schemas"]["DependencyCheck"];
             };
         };
+        /** RefreshRequestDTO */
+        RefreshRequestDTO: {
+            /** Refresh Token */
+            refresh_token?: string | null;
+        };
         /** SpatialResolutionDTO */
         SpatialResolutionDTO: {
             /** Within Sri Lanka */
@@ -363,6 +664,64 @@ export interface components {
             moh_area?: components["schemas"]["MohAreaSummaryDTO"] | null;
             gn_division?: components["schemas"]["GnDivisionSummaryDTO"] | null;
         };
+        /** UpdateProfileDTO */
+        UpdateProfileDTO: {
+            /** Display Name */
+            display_name?: string | null;
+            /** Preferred Lang */
+            preferred_lang?: ("si" | "ta" | "en") | null;
+            /** Home Gn Code */
+            home_gn_code?: string | null;
+            /** Accept Consent Version */
+            accept_consent_version?: string | null;
+        };
+        /** UpdateUserRoleDTO */
+        UpdateUserRoleDTO: {
+            role: components["schemas"]["UserRole"];
+            /** Assigned Moh Code */
+            assigned_moh_code?: string | null;
+            /** Assigned Gn Codes */
+            assigned_gn_codes?: string[];
+            /** Is Suspended */
+            is_suspended?: boolean | null;
+        };
+        /** UserProfileDTO */
+        UserProfileDTO: {
+            /** Id */
+            id: string;
+            /** Masked Phone */
+            masked_phone: string | null;
+            /** Display Name */
+            display_name: string | null;
+            role: components["schemas"]["UserRole"];
+            /**
+             * Preferred Lang
+             * @enum {string}
+             */
+            preferred_lang: "si" | "ta" | "en";
+            /** Home Gn Code */
+            home_gn_code: string | null;
+            /** Assigned Moh Code */
+            assigned_moh_code: string | null;
+            /** Assigned Gn Codes */
+            assigned_gn_codes: string[];
+            /** Trust Score */
+            trust_score: number;
+            /** Consent Version */
+            consent_version: string | null;
+            /** Consent At */
+            consent_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * UserRole
+         * @enum {string}
+         */
+        UserRole: "public" | "citizen" | "volunteer" | "moderator" | "phi" | "moh_admin" | "ndcu_analyst" | "sys_admin";
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -611,6 +970,367 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SpatialResolutionDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_otp_api_v1_auth_otp_request_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OtpRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpRequestResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_otp_api_v1_auth_otp_verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OtpVerifyDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthTokenResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_session_api_v1_auth_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                dw_refresh_token?: string | null;
+            };
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RefreshRequestDTO"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthTokenResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    logout_api_v1_auth_logout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                dw_refresh_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_me_api_v1_users_me_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserProfileDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_my_account_api_v1_users_me_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PdpaDeletionResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_me_api_v1_users_me_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProfileDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserProfileDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_my_data_api_v1_users_me_export_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PdpaExportDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_phi_scope_api_v1_phi_scope_get: {
+        parameters: {
+            query?: {
+                gn_code?: string | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhiScopeCheckDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_user_role_api_v1_admin_users__user_id__role_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUserRoleDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserProfileDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_audit_logs_api_v1_admin_audit_logs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditLogEntryDTO"][];
                 };
             };
             /** @description Validation Error */

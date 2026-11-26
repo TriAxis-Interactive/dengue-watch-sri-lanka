@@ -12,13 +12,13 @@ This checklist tracks mandatory privacy and security controls enforced across Ph
 - [x] Automated CI dependency vulnerability scanning (`pip-audit`, `npm audit`).
 
 ## Phase 2 — Identity, RBAC & PDPA Controls
-- [ ] Minimal PII collection: OTP-verified mobile number, preferred language, home GN (**no NIC collected**).
-- [ ] Phone numbers stored encrypted (AES-256-GCM) with keyed HMAC-SHA256 blind index.
-- [ ] OTP codes hashed with 5-minute TTL, max 3 attempts, and Redis rate limiting.
-- [ ] Rotating HttpOnly/Secure/SameSite refresh tokens with reuse detection.
-- [ ] Strict GN-scoped repository filtering for PHIs + negative IDOR test coverage on every route.
-- [ ] Immutable append-only `audit_logs` on all personal data and report actions.
-- [ ] Trilingual (`si`/`ta`/`en`) versioned consent modal + self-service Data Export & Account Deletion.
+- [x] Minimal PII collection: OTP-verified mobile number, preferred language, home GN (**no NIC collected**).
+- [x] Phone numbers stored encrypted (AES-256-GCM) with keyed HMAC-SHA256 blind index.
+- [x] OTP codes hashed with 5-minute TTL, max 3 attempts, and rate limiting.
+- [x] Rotating HttpOnly/Secure/SameSite refresh tokens with reuse detection.
+- [x] Strict GN-scoped repository filtering for PHIs + negative IDOR test coverage on every route.
+- [x] Immutable append-only `audit_logs` on all personal data and report actions.
+- [x] Trilingual (`si`/`ta`/`en`) versioned consent UI + self-service Data Export & Account Deletion.
 
 ## Phase 5–6 — Media Redaction, Reporting & Non-Stigma Aggregation
 - [ ] Magic-byte MIME verification + decompression-bomb limits on all uploads.
