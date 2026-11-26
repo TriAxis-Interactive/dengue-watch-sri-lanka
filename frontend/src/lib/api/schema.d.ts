@@ -89,10 +89,85 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/geography/districts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List all 25 Sri Lankan administrative districts */
+        get: operations["list_districts_api_v1_geography_districts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/geography/districts/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get district metadata and MOH areas (including CMC flag for Colombo) */
+        get: operations["get_district_detail_api_v1_geography_districts__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/geography/boundaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get GeoJSON boundaries by administrative level with ETag caching */
+        get: operations["get_boundaries_api_v1_geography_boundaries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/geography/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resolve WGS-84 coordinates to Sri Lanka District, MOH area, and GN division */
+        get: operations["resolve_coordinate_api_v1_geography_resolve_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** CoordinateDTO */
+        CoordinateDTO: {
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+        };
         /** DependencyCheck */
         DependencyCheck: {
             /** Healthy */
@@ -100,12 +175,126 @@ export interface components {
             /** Detail */
             detail: string;
         };
+        /** DistrictDetailDTO */
+        DistrictDetailDTO: {
+            /** Code */
+            code: string;
+            /** Province Code */
+            province_code: string;
+            /** Province Name */
+            province_name: string;
+            /** Name */
+            name: string;
+            /** Name En */
+            name_en: string;
+            /** Name Si */
+            name_si: string;
+            /** Name Ta */
+            name_ta: string;
+            /** Population */
+            population: number;
+            /** Area Km2 */
+            area_km2: number;
+            /** Urban Share Pct */
+            urban_share_pct: number;
+            centroid: components["schemas"]["CoordinateDTO"];
+            /** Moh Areas */
+            moh_areas: components["schemas"]["MohAreaSummaryDTO"][];
+            /** Cmc Rollup Note */
+            cmc_rollup_note?: string | null;
+        };
+        /** DistrictSummaryDTO */
+        DistrictSummaryDTO: {
+            /** Code */
+            code: string;
+            /** Province Code */
+            province_code: string;
+            /** Province Name */
+            province_name: string;
+            /** Name */
+            name: string;
+            /** Name En */
+            name_en: string;
+            /** Name Si */
+            name_si: string;
+            /** Name Ta */
+            name_ta: string;
+            /** Population */
+            population: number;
+            /** Area Km2 */
+            area_km2: number;
+            /** Urban Share Pct */
+            urban_share_pct: number;
+            centroid: components["schemas"]["CoordinateDTO"];
+        };
         /** FeatureFlagsDTO */
         FeatureFlagsDTO: {
             /** Ai Breeding Finder */
             ai_breeding_finder: boolean;
             /** Forecasting */
             forecasting: boolean;
+        };
+        /** GeoJsonFeatureCollectionDTO */
+        GeoJsonFeatureCollectionDTO: {
+            /**
+             * Type
+             * @default FeatureCollection
+             * @constant
+             */
+            type: "FeatureCollection";
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "district" | "moh" | "gn";
+            /** Feature Count */
+            feature_count: number;
+            /** Features */
+            features: components["schemas"]["GeoJsonFeatureDTO"][];
+        };
+        /** GeoJsonFeatureDTO */
+        GeoJsonFeatureDTO: {
+            /**
+             * Type
+             * @default Feature
+             * @constant
+             */
+            type: "Feature";
+            /** Id */
+            id: string;
+            /** Properties */
+            properties: {
+                [key: string]: unknown;
+            };
+            /** Geometry */
+            geometry: {
+                [key: string]: unknown;
+            };
+        };
+        /** GnDivisionSummaryDTO */
+        GnDivisionSummaryDTO: {
+            /** Code */
+            code: string;
+            /** Moh Code */
+            moh_code: string;
+            /** District Code */
+            district_code: string;
+            /** Name */
+            name: string;
+            /** Name En */
+            name_en: string;
+            /** Name Si */
+            name_si: string;
+            /** Name Ta */
+            name_ta: string;
+            /** Population */
+            population: number;
+            centroid: components["schemas"]["CoordinateDTO"];
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /** LivenessResponse */
         LivenessResponse: {
@@ -118,6 +307,26 @@ export interface components {
             service: string;
             /** Version */
             version: string;
+        };
+        /** MohAreaSummaryDTO */
+        MohAreaSummaryDTO: {
+            /** Code */
+            code: string;
+            /** District Code */
+            district_code: string;
+            /** Name */
+            name: string;
+            /** Name En */
+            name_en: string;
+            /** Name Si */
+            name_si: string;
+            /** Name Ta */
+            name_ta: string;
+            /** Is Cmc */
+            is_cmc: boolean;
+            /** Population */
+            population: number;
+            centroid: components["schemas"]["CoordinateDTO"];
         };
         /** PlatformInfoResponse */
         PlatformInfoResponse: {
@@ -144,6 +353,28 @@ export interface components {
             checks: {
                 [key: string]: components["schemas"]["DependencyCheck"];
             };
+        };
+        /** SpatialResolutionDTO */
+        SpatialResolutionDTO: {
+            /** Within Sri Lanka */
+            within_sri_lanka: boolean;
+            coordinate: components["schemas"]["CoordinateDTO"];
+            district?: components["schemas"]["DistrictSummaryDTO"] | null;
+            moh_area?: components["schemas"]["MohAreaSummaryDTO"] | null;
+            gn_division?: components["schemas"]["GnDivisionSummaryDTO"] | null;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
     };
     responses: never;
@@ -250,6 +481,145 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    list_districts_api_v1_geography_districts_get: {
+        parameters: {
+            query?: {
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DistrictSummaryDTO"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_district_detail_api_v1_geography_districts__code__get: {
+        parameters: {
+            query?: {
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DistrictDetailDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_boundaries_api_v1_geography_boundaries_get: {
+        parameters: {
+            query?: {
+                level?: "district" | "moh" | "gn";
+                parent_code?: string | null;
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+                "if-none-match"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeoJsonFeatureCollectionDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_coordinate_api_v1_geography_resolve_get: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpatialResolutionDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

@@ -1,0 +1,42 @@
+{
+  "brand": {
+    "name": "Dengue Watch Sri Lanka",
+    "tagline": "Find, prevent, and report mosquito breeding across Sri Lanka",
+    "badge": "Public Health Prevention Layer"
+  },
+  "nav": {
+    "home": "Home",
+    "atlas": "District Atlas",
+    "learn": "Education",
+    "report": "Report Site",
+    "alerts": "Alerts",
+    "phi": "PHI Console"
+  },
+  "home": {
+    "heroTitle": "Protect your home, school, and neighbourhood from dengue",
+    "heroSubtitle": "Explore district dengue trends from 2010 onward, learn clinician-reviewed prevention and warning signs, report breeding sites directly to your local PHI, and receive timely alerts in Sinhala, Tamil, or English.",
+    "quickActionsTitle": "What would you like to do?",
+    "atlasCardDesc": "Interactive map of Sri Lanka's 25 districts with yearly cases, rates per 100,000, and monsoon patterns.",
+    "learnCardDesc": "Illustrated lessons, audio guides, life-cycle animations, and dengue warning signs.",
+    "reportCardDesc": "Capture live photos with GPS to alert the Public Health Inspector for your Grama Niladhari division.",
+    "alertsCardDesc": "Opt-in outbreak watches, post-rain reminders, and weekly 10-minute clean-up alerts.",
+    "spatialStatusTitle": "Sri Lanka Spatial Registry",
+    "districtsLoaded": "{count} Districts registered (Colombo includes CMC MOH breakdown)",
+    "apiConnected": "API connected",
+    "apiOffline": "Offline preview mode — connect backend API for live data",
+    "medicalNotice": "Educational & preventive tool only — does not replace a doctor or PHI judgement. If you have fever for more than 2 days or warning signs, seek medical care immediately (1990 Suwa Seriya)."
+  },
+  "offline": {
+    "title": "You are currently offline",
+    "body": "Core prevention guides, dengue warning signs, and your saved home-care checklist remain available offline. Reconnect to sync citizen reports or load live district data.",
+    "retry": "Try again"
+  },
+  "modules": {
+    "comingSoon": "Scheduled in the active phased rollout",
+    "atlasSubtitle": "District Case Atlas (2010–Present) — Interactive MapLibre choropleth, compare mode, and exports coming in Phase 3.",
+    "learnSubtitle": "Trilingual Education Hub (Tracks A & B) — Clinician-reviewed lessons, audio guides, quizzes, and local fever diary coming in Phase 4.",
+    "reportSubtitle": "Verified Citizen Reporting — Live camera capture, automated privacy redaction, and GN-level PHI routing coming in Phase 5.",
+    "alertsSubtitle": "Multi-Channel Alerts — Outbreak watches, weather-linked advisories, and weekly clean-up reminders coming in Phase 7.",
+    "phiSubtitle": "PHI & MOH Operations Console — GN-scoped priority inbox, map routes, SLA escalation, and notice templates coming in Phase 6."
+  }
+}

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "next": "15.5.29",
+    "next-intl": "4.16.2",
     "openapi-fetch": "^0.13.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
