@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    "Noto Sans Sinhala",
+    "Noto Sans Tamil",
+    "Iskoola Pota",
+    sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
