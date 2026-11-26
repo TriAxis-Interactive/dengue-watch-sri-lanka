@@ -414,6 +414,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/education/hub": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get published trilingual Track A & B lessons, species, myths, fix cards, and quizzes */
+        get: operations["get_education_hub_api_v1_education_hub_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/education/items/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a single published educational lesson with clinician review attribution */
+        get: operations["get_education_item_api_v1_education_items__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/education/quizzes/{quiz_id}/attempt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit and grade an education quiz attempt */
+        post: operations["submit_quiz_attempt_api_v1_education_quizzes__quiz_id__attempt_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/education/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit an in-app Sinhala/Tamil/English translation or content correction */
+        post: operations["submit_suggestion_api_v1_education_suggestions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/education/care-finder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Deterministic nearest hospital / RDHS care finder (non-diagnosis) */
+        get: operations["care_finder_api_v1_education_care_finder_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List all content items including draft/in_review with review expiry flags */
+        get: operations["admin_list_content_api_v1_admin_content_get"];
+        put?: never;
+        /** Create a new trilingual clinical draft (cannot publish without clinician review) */
+        post: operations["admin_create_draft_api_v1_admin_content_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/content/{slug}/workflow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Advance clinical content workflow (draft -> in_review -> approved -> published) */
+        patch: operations["admin_update_workflow_api_v1_admin_content__slug__workflow_patch"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -531,6 +651,37 @@ export interface components {
             /** Top Categories */
             top_categories: components["schemas"]["BreedingCategoryCountDTO"][];
         };
+        /** CareFacilityDTO */
+        CareFacilityDTO: {
+            /** District Code */
+            district_code: string;
+            /** Contact Type */
+            contact_type: string;
+            /** Name */
+            name: string;
+            /** Phone */
+            phone: string;
+            /** Address */
+            address: string;
+            /** Distance Km */
+            distance_km?: number | null;
+            /** Lat */
+            lat?: number | null;
+            /** Lng */
+            lng?: number | null;
+        };
+        /** CareFinderResponseDTO */
+        CareFinderResponseDTO: {
+            /** Disclaimer */
+            disclaimer: string;
+            /**
+             * Emergency Ambulance
+             * @default 1990
+             */
+            emergency_ambulance: string;
+            /** Facilities */
+            facilities: components["schemas"]["CareFacilityDTO"][];
+        };
         /** ClimateOverlayPointDTO */
         ClimateOverlayPointDTO: {
             /** Month */
@@ -546,12 +697,79 @@ export interface components {
             /** Humidity Pct */
             humidity_pct: number | null;
         };
+        /** ClinicalAttributionDTO */
+        ClinicalAttributionDTO: {
+            /** Reviewer Name */
+            reviewer_name: string | null;
+            /** Reviewer Org */
+            reviewer_org: string | null;
+            /** Version */
+            version: number;
+            /** Approved On */
+            approved_on: string | null;
+            /** Next Review Due */
+            next_review_due: string | null;
+            /** Is Review Expired */
+            is_review_expired: boolean;
+        };
+        /**
+         * ContentStatus
+         * @enum {string}
+         */
+        ContentStatus: "draft" | "in_review" | "approved" | "published" | "archived";
+        /**
+         * ContentTrack
+         * @enum {string}
+         */
+        ContentTrack: "mosquito_prevention" | "dengue_illness" | "myth_fact" | "fix_card";
+        /** ContentWorkflowUpdateDTO */
+        ContentWorkflowUpdateDTO: {
+            target_status: components["schemas"]["ContentStatus"];
+            /** Clinical Reviewer Name */
+            clinical_reviewer_name?: string | null;
+            /** Clinical Reviewer Org */
+            clinical_reviewer_org?: string | null;
+            /**
+             * Review Valid Days
+             * @default 365
+             */
+            review_valid_days: number;
+        };
         /** CoordinateDTO */
         CoordinateDTO: {
             /** Lat */
             lat: number;
             /** Lng */
             lng: number;
+        };
+        /** CreateDraftContentDTO */
+        CreateDraftContentDTO: {
+            /** Slug */
+            slug: string;
+            track: components["schemas"]["ContentTrack"];
+            /**
+             * Order Index
+             * @default 10
+             */
+            order_index: number;
+            /** Title En */
+            title_en: string;
+            /** Title Si */
+            title_si: string;
+            /** Title Ta */
+            title_ta: string;
+            /** Summary En */
+            summary_en: string;
+            /** Summary Si */
+            summary_si: string;
+            /** Summary Ta */
+            summary_ta: string;
+            /** Points En */
+            points_en: string[];
+            /** Points Si */
+            points_si: string[];
+            /** Points Ta */
+            points_ta: string[];
         };
         /** CsvIngestionRequestDTO */
         CsvIngestionRequestDTO: {
@@ -777,6 +995,33 @@ export interface components {
              */
             cmc_included: boolean;
         };
+        /** EducationHubResponseDTO */
+        EducationHubResponseDTO: {
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "si" | "ta" | "en";
+            /** Medical Disclaimer */
+            medical_disclaimer: string;
+            /**
+             * Emergency Number
+             * @default 1990
+             */
+            emergency_number: string;
+            /** Track A Lessons */
+            track_a_lessons: components["schemas"]["LessonCardDTO"][];
+            /** Track B Lessons */
+            track_b_lessons: components["schemas"]["LessonCardDTO"][];
+            /** Species Guide */
+            species_guide: components["schemas"]["MosquitoSpeciesDTO"][];
+            /** Myth Fact Cards */
+            myth_fact_cards: components["schemas"]["MythFactCardDTO"][];
+            /** Fix Cards */
+            fix_cards: components["schemas"]["FixCardDTO"][];
+            /** Quizzes */
+            quizzes: components["schemas"]["QuizDTO"][];
+        };
         /** EpidemicMilestoneDTO */
         EpidemicMilestoneDTO: {
             /** Year */
@@ -795,6 +1040,17 @@ export interface components {
             ai_breeding_finder: boolean;
             /** Forecasting */
             forecasting: boolean;
+        };
+        /** FixCardDTO */
+        FixCardDTO: {
+            /** Fix Key */
+            fix_key: string;
+            /** Category */
+            category: string;
+            /** Examples */
+            examples: string;
+            /** Action Fix */
+            action_fix: string;
         };
         /** GeoJsonFeatureCollectionDTO */
         GeoJsonFeatureCollectionDTO: {
@@ -858,6 +1114,22 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** LessonCardDTO */
+        LessonCardDTO: {
+            /** Slug */
+            slug: string;
+            track: components["schemas"]["ContentTrack"];
+            /** Order Index */
+            order_index: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Title */
+            title: string;
+            /** Summary */
+            summary: string;
+            /** Body Points */
+            body_points: string[];
+            attribution: components["schemas"]["ClinicalAttributionDTO"];
+        };
         /** LivenessResponse */
         LivenessResponse: {
             /**
@@ -913,6 +1185,31 @@ export interface components {
             cases: number | null;
             /** Rate Per 100K */
             rate_per_100k: number | null;
+        };
+        /** MosquitoSpeciesDTO */
+        MosquitoSpeciesDTO: {
+            /** Species */
+            species: string;
+            /** Role In Sri Lanka */
+            role_in_sri_lanka: string;
+            /** How To Recognise */
+            how_to_recognise: string;
+            /** Is Dengue Vector */
+            is_dengue_vector: boolean;
+        };
+        /** MythFactCardDTO */
+        MythFactCardDTO: {
+            /** Id */
+            id: string;
+            /** Statement */
+            statement: string;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "myth" | "fact";
+            /** Explanation */
+            explanation: string;
         };
         /** OtpRequestDTO */
         OtpRequestDTO: {
@@ -1029,6 +1326,66 @@ export interface components {
             supported_locales: ("si" | "ta" | "en")[];
             features: components["schemas"]["FeatureFlagsDTO"];
         };
+        /** QuizAttemptRequestDTO */
+        QuizAttemptRequestDTO: {
+            /**
+             * Lang
+             * @default en
+             * @enum {string}
+             */
+            lang: "si" | "ta" | "en";
+            /** Answers */
+            answers: {
+                [key: string]: number;
+            };
+        };
+        /** QuizAttemptResultDTO */
+        QuizAttemptResultDTO: {
+            /** Attempt Id */
+            attempt_id: string;
+            /** Quiz Id */
+            quiz_id: string;
+            /** Score */
+            score: number;
+            /** Total Questions */
+            total_questions: number;
+            /** Percentage */
+            percentage: number;
+            /** Results */
+            results: components["schemas"]["QuizQuestionResultDTO"][];
+        };
+        /** QuizDTO */
+        QuizDTO: {
+            /** Quiz Id */
+            quiz_id: string;
+            track: components["schemas"]["ContentTrack"];
+            /** Title */
+            title: string;
+            /** Questions */
+            questions: components["schemas"]["QuizQuestionPublicDTO"][];
+        };
+        /** QuizQuestionPublicDTO */
+        QuizQuestionPublicDTO: {
+            /** Question Id */
+            question_id: string;
+            /** Prompt */
+            prompt: string;
+            /** Options */
+            options: string[];
+        };
+        /** QuizQuestionResultDTO */
+        QuizQuestionResultDTO: {
+            /** Question Id */
+            question_id: string;
+            /** Selected Index */
+            selected_index: number | null;
+            /** Correct Index */
+            correct_index: number;
+            /** Is Correct */
+            is_correct: boolean;
+            /** Explanation */
+            explanation: string;
+        };
         /** ReadinessResponse */
         ReadinessResponse: {
             /**
@@ -1063,6 +1420,39 @@ export interface components {
             district?: components["schemas"]["DistrictSummaryDTO"] | null;
             moh_area?: components["schemas"]["MohAreaSummaryDTO"] | null;
             gn_division?: components["schemas"]["GnDivisionSummaryDTO"] | null;
+        };
+        /** TranslationSuggestionRequestDTO */
+        TranslationSuggestionRequestDTO: {
+            /** Content Slug */
+            content_slug: string;
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "si" | "ta" | "en";
+            /** Suggested Text */
+            suggested_text: string;
+            /** Note */
+            note?: string | null;
+        };
+        /** TranslationSuggestionResponseDTO */
+        TranslationSuggestionResponseDTO: {
+            /** Id */
+            id: string;
+            /** Content Slug */
+            content_slug: string;
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "si" | "ta" | "en";
+            /** Status */
+            status: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** UpdateProfileDTO */
         UpdateProfileDTO: {
@@ -1943,6 +2333,284 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CsvIngestionResultDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_education_hub_api_v1_education_hub_get: {
+        parameters: {
+            query?: {
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EducationHubResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_education_item_api_v1_education_items__slug__get: {
+        parameters: {
+            query?: {
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonCardDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_quiz_attempt_api_v1_education_quizzes__quiz_id__attempt_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quiz_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuizAttemptRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuizAttemptResultDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_suggestion_api_v1_education_suggestions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslationSuggestionRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationSuggestionResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    care_finder_api_v1_education_care_finder_get: {
+        parameters: {
+            query?: {
+                lat?: number | null;
+                lng?: number | null;
+                district_code?: string | null;
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CareFinderResponseDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_content_api_v1_admin_content_get: {
+        parameters: {
+            query?: {
+                lang?: ("si" | "ta" | "en") | null;
+            };
+            header?: {
+                "accept-language"?: string | null;
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonCardDTO"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_create_draft_api_v1_admin_content_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDraftContentDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonCardDTO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_update_workflow_api_v1_admin_content__slug__workflow_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContentWorkflowUpdateDTO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonCardDTO"];
                 };
             };
             /** @description Validation Error */

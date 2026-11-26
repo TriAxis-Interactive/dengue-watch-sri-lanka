@@ -52,6 +52,7 @@ known-first-party = ["app"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S105", "S106", "ARG001"]
 "scripts/**/*.py" = ["T201"]
+"app/services/education_seed.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

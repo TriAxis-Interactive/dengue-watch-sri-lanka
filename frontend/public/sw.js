@@ -1,8 +1,11 @@
-const CACHE_NAME = "dengue-watch-shell-v1";
+const CACHE_NAME = "dengue-watch-shell-v2";
 const PRECACHE_URLS = [
   "/en/offline",
   "/si/offline",
   "/ta/offline",
+  "/en/learn",
+  "/si/learn",
+  "/ta/learn",
   "/manifest.webmanifest",
   "/icons/icon-192.svg",
   "/icons/icon-512.svg",
@@ -35,24 +38,51 @@ self.addEventListener("fetch", (event) => {
   }
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) {
-    return;
-  }
 
-  // Navigation requests: network-first with locale-aware offline fallback
-  if (request.mode === "navigate") {
+  // Cache public Education Hub API responses for offline reading
+  if (url.pathname === "/api/v1/education/hub") {
     event.respondWith(
-      fetch(request).catch(async () => {
-        const localeMatch = url.pathname.match(/^\/(en|si|ta)(?:\/|$)/);
-        const locale = localeMatch ? localeMatch[1] : "en";
-        const cached = await caches.match(`/${locale}/offline`);
-        return cached || caches.match("/en/offline");
+      caches.match(request).then((cached) => {
+        const net = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached);
+        return cached || net;
       }),
     );
     return;
   }
 
-  // Static assets: stale-while-revalidate
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok && /^\/(en|si|ta)\/learn(\/|$)/.test(url.pathname)) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cachedPage = await caches.match(request);
+          if (cachedPage) return cachedPage;
+          const localeMatch = url.pathname.match(/^\/(en|si|ta)(?:\/|$)/);
+          const locale = localeMatch ? localeMatch[1] : "en";
+          return (await caches.match(`/${locale}/offline`)) || caches.match("/en/offline");
+        }),
+    );
+    return;
+  }
+
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/icons/") ||

@@ -108,5 +108,31 @@
     "rainfall": "Rainfall (mm)",
     "avgCases": "Avg Cases",
     "offlineFallback": "Start backend API on port 8000 to explore live 2010–2026 district epidemiology."
+  },
+  "learn": {
+    "title": "Dengue Prevention & Care Education Hub",
+    "subtitle": "Clinician-reviewed lessons in Sinhala, Tamil, and English with audio read-aloud, interactive exercises, quizzes, and a private on-device fever diary.",
+    "tabTrackA": "Track A: Mosquitoes & Prevention",
+    "tabTrackB": "Track B: Dengue Illness & Home Care",
+    "tabMythsShare": "Myths, Posters & Share",
+    "listen": "Listen",
+    "stopAudio": "Stop",
+    "reviewedBy": "Reviewed by",
+    "speciesTitle": "Mosquito Species in Sri Lanka",
+    "dengueVector": "Dengue Vector",
+    "notDengueVector": "Not Dengue",
+    "fixCardsTitle": "Quick Fix Guide for Sri Lankan Breeding Sites",
+    "quizSubmit": "Check My Answers",
+    "quizScore": "Score: {score} / {total} ({pct}%)",
+    "mythLabel": "MYTH",
+    "factLabel": "FACT",
+    "revealAnswer": "Tap to reveal verdict",
+    "whatsappShare": "Share Prevention Card on WhatsApp",
+    "printPoster": "Print Poster / School Pack",
+    "suggestTitle": "Suggest a Sinhala / Tamil / English Translation Correction",
+    "suggestPlaceholder": "Describe the wording improvement or regional expression...",
+    "suggestButton": "Submit Suggestion",
+    "suggestSent": "Thank you — your suggestion was sent to our language review team.",
+    "call1990": "Emergency: Call 1990 Suwa Seriya"
   }
 }
