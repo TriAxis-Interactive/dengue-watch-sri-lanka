@@ -30,7 +30,10 @@ class Settings(BaseSettings):
     app_timezone: str = "Asia/Colombo"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     api_v1_prefix: str = "/api/v1"
-    cors_origins_raw: str = Field(default="http://localhost:3000", alias="CORS_ORIGINS")
+    data_backend: Literal["memory", "postgres"] = "memory"
+    cors_origins_raw: str = Field(
+        default="http://localhost:3000,http://127.0.0.1:3000", alias="CORS_ORIGINS"
+    )
 
     # Security & Cryptography
     jwt_secret_key: str = "dev-only-change-me-32-bytes-minimum-secret-key-01"  # noqa: S105

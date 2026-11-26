@@ -1,7 +1,14 @@
-import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 
-export default function ReportPlaceholderPage() {
-  const t = useTranslations();
+export default async function ReportPlaceholderPage({
+  params,
+}: {
+  params: Promise<{ locale: AppLocale }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale });
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">

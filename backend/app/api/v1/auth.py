@@ -1,16 +1,20 @@
 from __future__ import annotations
 
+from collections.abc import AsyncGenerator
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, Depends, Query, Request, Response, status
+from fastapi import APIRouter, Cookie, Depends, Header, Query, Request, Response, status
 
 from app.api.v1.geography import _get_default_repository as get_geography_repository
 from app.core.config import Settings, get_settings
+from app.core.database import get_session_factory
+from app.core.errors import AppError
 from app.core.rbac import AuthenticatedActor, get_current_actor, require_roles
 from app.models.identity import UserRole
 from app.repositories.geography import GeographyRepository
 from app.repositories.identity import IdentityRepository, InMemoryIdentityRepository
+from app.repositories.identity_postgres import PostgresIdentityRepository
 from app.schemas.identity import (
     AuditLogEntryDTO,
     AuthTokenResponseDTO,
@@ -34,8 +38,18 @@ router = APIRouter()
 
 
 @lru_cache(maxsize=1)
-def get_identity_repository() -> IdentityRepository:
+def _get_in_memory_identity_repository() -> IdentityRepository:
     return InMemoryIdentityRepository()
+
+
+async def get_identity_repository(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> AsyncGenerator[IdentityRepository, None]:
+    if settings.data_backend == "postgres":
+        async with get_session_factory()() as session:
+            yield PostgresIdentityRepository(session)
+        return
+    yield _get_in_memory_identity_repository()
 
 
 @lru_cache(maxsize=1)
@@ -155,11 +169,19 @@ async def logout(
     request: Request,
     response: Response,
     service: Annotated[IdentityService, Depends(get_identity_service)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    authorization: Annotated[str | None, Header()] = None,
     dw_refresh_token: Annotated[str | None, Cookie(alias=REFRESH_COOKIE_NAME)] = None,
 ) -> Response:
+    actor: AuthenticatedActor | None = None
+    if authorization:
+        try:
+            actor = get_current_actor(authorization=authorization, settings=settings)
+        except AppError:
+            actor = None
     await service.logout(
         raw_refresh_token=dw_refresh_token,
-        actor=None,
+        actor=actor,
         client_ip=_client_ip(request),
         request_id=_request_id(request),
     )

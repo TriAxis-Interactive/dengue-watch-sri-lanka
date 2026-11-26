@@ -1,11 +1,18 @@
 from __future__ import annotations
 
+from collections.abc import AsyncGenerator
 from functools import lru_cache
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, Query, Response, status
 
-from app.repositories.geography import GeographyRepository, InMemoryGeographyRepository
+from app.core.config import Settings, get_settings
+from app.core.database import get_session_factory
+from app.repositories.geography import (
+    GeographyRepository,
+    InMemoryGeographyRepository,
+    PostgisGeographyRepository,
+)
 from app.schemas.geography import (
     AdminLevel,
     DistrictDetailDTO,
@@ -20,9 +27,18 @@ router = APIRouter(prefix="/geography", tags=["Geography"])
 
 
 @lru_cache(maxsize=1)
-def _get_default_repository() -> GeographyRepository:
-    """Default geography repository (overridden with PostGIS session in DB-backed deployments)."""
+def _get_in_memory_repository() -> GeographyRepository:
     return InMemoryGeographyRepository()
+
+
+async def _get_default_repository(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> AsyncGenerator[GeographyRepository, None]:
+    if settings.data_backend == "postgres":
+        async with get_session_factory()() as session:
+            yield PostgisGeographyRepository(session)
+        return
+    yield _get_in_memory_repository()
 
 
 def get_geography_service(

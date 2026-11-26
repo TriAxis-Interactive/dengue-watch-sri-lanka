@@ -68,6 +68,7 @@ services:
     environment:
       APP_ENV: ${APP_ENV:-development}
       APP_TIMEZONE: Asia/Colombo
+      DATA_BACKEND: postgres
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-dengue_user}:${POSTGRES_PASSWORD:-dengue_dev_password}@postgres:5432/${POSTGRES_DB:-dengue_watch}
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1
@@ -77,7 +78,7 @@ services:
       S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-minioadmin_dev_password}
       S3_BUCKET_MEDIA: ${S3_BUCKET_MEDIA:-dengue-watch-media-private}
       S3_BUCKET_AUDIT: ${S3_BUCKET_AUDIT:-dengue-watch-audit-private}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
     ports:
       - "8000:8000"
     depends_on:
@@ -101,6 +102,7 @@ services:
     environment:
       APP_ENV: ${APP_ENV:-development}
       APP_TIMEZONE: Asia/Colombo
+      DATA_BACKEND: postgres
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-dengue_user}:${POSTGRES_PASSWORD:-dengue_dev_password}@postgres:5432/${POSTGRES_DB:-dengue_watch}
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1

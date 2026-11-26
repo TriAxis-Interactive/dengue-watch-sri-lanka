@@ -626,6 +626,22 @@
         "operationId": "logout_api_v1_auth_logout_post",
         "parameters": [
           {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
             "name": "dw_refresh_token",
             "in": "cookie",
             "required": false,

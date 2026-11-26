@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -46,6 +46,30 @@ export function AccountPrivacyClient() {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Restore session silently via HttpOnly refresh cookie across reloads and locale switches
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh`, {
+          method: "POST",
+          credentials: "include",
+        });
+        if (!active || !res.ok) return;
+        const data = await res.json();
+        setAccessToken(data.access_token);
+        setUser(data.user);
+        setDisplayName(data.user.display_name ?? "");
+        setHomeGn(data.user.home_gn_code ?? "");
+      } catch {
+        // Not signed in or API offline
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleRequestOtp(e: React.FormEvent) {
     e.preventDefault();
@@ -192,9 +216,14 @@ export function AccountPrivacyClient() {
   }
 
   async function handleSignOut() {
+    const headers: Record<string, string> = {};
+    if (accessToken) {
+      headers.Authorization = `Bearer ${accessToken}`;
+    }
     await fetch(`${API_BASE_URL}/api/v1/auth/logout`, {
       method: "POST",
       credentials: "include",
+      headers,
     }).catch(() => {});
     setAccessToken(null);
     setUser(null);

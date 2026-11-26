@@ -17,6 +17,7 @@ const notoSinhala = Noto_Sans_Sinhala({
   subsets: ["sinhala"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sinhala",
+  fallback: ["Iskoola Pota", "system-ui", "sans-serif"],
   display: "swap",
 });
 
@@ -24,6 +25,7 @@ const notoTamil = Noto_Sans_Tamil({
   subsets: ["tamil"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-tamil",
+  fallback: ["Latha", "Nirmala UI", "system-ui", "sans-serif"],
   display: "swap",
 });
 

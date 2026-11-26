@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "build:verify": "node -e \"process.env.NEXT_DIST_DIR='.next-verify'; require('child_process').execSync('npx next build', {stdio:'inherit'});\"",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke-test.mjs",
     "generate:api-types": "openapi-typescript ../backend/openapi.json -o src/lib/api/schema.d.ts"
   },
   "dependencies": {

@@ -4,7 +4,12 @@ import type { NextConfig } from "next";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Allow isolated verification builds (`NEXT_DIST_DIR=.next-verify`) without corrupting a running `next dev`
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Enable standalone tracing only when explicitly requested (e.g. Docker production builds)
+  ...(process.env.NEXT_OUTPUT_STANDALONE === "true"
+    ? { output: "standalone" as const }
+    : {}),
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

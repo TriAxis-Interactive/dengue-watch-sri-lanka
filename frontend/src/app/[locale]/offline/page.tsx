@@ -1,8 +1,14 @@
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/routing";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link, type AppLocale } from "@/i18n/routing";
 
-export default function OfflinePage() {
-  const t = useTranslations("offline");
+export default async function OfflinePage({
+  params,
+}: {
+  params: Promise<{ locale: AppLocale }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "offline" });
 
   return (
     <div className="mx-auto max-w-xl rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-sm">
