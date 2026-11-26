@@ -45,6 +45,7 @@ services:
       - minio_data:/data
 
   storage-init:
+    image: dengue-watch-backend:local
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -61,9 +62,8 @@ services:
       S3_BUCKET_AUDIT: ${S3_BUCKET_AUDIT:-dengue-watch-audit-private}
 
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    image: dengue-watch-backend:local
+    pull_policy: never
     container_name: dengue-watch-backend
     environment:
       APP_ENV: ${APP_ENV:-development}
@@ -94,9 +94,8 @@ services:
       retries: 5
 
   worker:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    image: dengue-watch-backend:local
+    pull_policy: never
     container_name: dengue-watch-worker
     command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "--loglevel=info"]
     environment:
@@ -120,6 +119,7 @@ services:
         condition: service_completed_successfully
 
   frontend:
+    image: dengue-watch-frontend:local
     build:
       context: ./frontend
       dockerfile: Dockerfile
