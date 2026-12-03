@@ -23,4 +23,6 @@ do not live here.
 
 - **Done:** CSV loader (`data_loader.py`) that schema-validates
   `data/Dengue_Data_2010_2020.csv` into a panel (`date`, `city`, `value`).
-- **Next:** temporal train/validation splits, then a forecast baseline.
+- **Done:** Temporal splits (`temporal_split.py`) — cutoff split and
+  expanding-window walk-forward folds (no future leakage).
+- **Next:** forecast baseline trained on past months, scored on later months.
