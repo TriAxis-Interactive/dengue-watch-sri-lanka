@@ -15,11 +15,12 @@ do not live here.
 | Location | Responsibility |
 |----------|----------------|
 | `backend/app/ml/` | ML code only (training, features, evaluation, model load/save) |
-| `data/` | Datasets and model input files (upload when ready) |
+| `data/` | Datasets and model input files |
 | `docs/` | Project documentation |
 | `frontend/` | Web UI only |
 
 ## Status
 
-Package scaffold only. No training pipeline or model code yet. Dataset upload
-is pending.
+- **Done:** CSV loader (`data_loader.py`) that schema-validates
+  `data/Dengue_Data_2010_2020.csv` into a panel (`date`, `city`, `value`).
+- **Next:** temporal train/validation splits, then a forecast baseline.
